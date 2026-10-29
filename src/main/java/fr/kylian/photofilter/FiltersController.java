@@ -103,7 +103,7 @@ public class FiltersController {
         // 1. CheckBox for Enabling/Disabling the filter
         CheckBox checkBox = new CheckBox();
         checkBox.selectedProperty().bindBidirectional(filter.enabledProperty());
-        Tooltip.install(checkBox, new Tooltip("Enable/Disable this filter"));
+        Tooltip.install(checkBox, new Tooltip(I18n.get("filters.tooltip.enable")));
 
         // 2. ToggleButton for selection (deletion)
         // Displays filter name, date, and active modes
@@ -112,7 +112,7 @@ public class FiltersController {
         selectBtn.setMaxWidth(Double.MAX_VALUE);
         HBox.setHgrow(selectBtn, Priority.ALWAYS);
         selectBtn.setToggleGroup(selectionGroup);
-        Tooltip.install(selectBtn, new Tooltip("Click to select for deletion"));
+        Tooltip.install(selectBtn, new Tooltip(I18n.get("filters.tooltip.select")));
 
         row.getChildren().addAll(dragHandle, checkBox, selectBtn);
         filterContainer.getChildren().add(row);
@@ -196,12 +196,12 @@ public class FiltersController {
         if (range == null) return;
 
         // Step 3, 4, 5: Choose Day, Month, and/or Year
-        LocalDate firstDate = askDateValues("Première date / Date de début", params);
+        LocalDate firstDate = askDateValues(I18n.get("filters.dialog.date.first"), params);
         if (firstDate == null) return;
 
         Optional<LocalDate> secondDate = Optional.empty();
         if (range == FilterRange.RANGE) {
-            LocalDate date2 = askDateValues("Date de fin", params);
+            LocalDate date2 = askDateValues(I18n.get("filters.dialog.date.end"), params);
             if (date2 == null) return;
             secondDate = Optional.of(date2);
         }
@@ -230,14 +230,14 @@ public class FiltersController {
     private FilterMode[] askFilterParams(FilterMode[] defaultParams) {
         Dialog<FilterMode[]> dialog = new Dialog<>();
         dialog.getDialogPane().getStylesheets().add(getClass().getResource("style.css").toExternalForm());
-        dialog.setTitle("Paramètres du Filtre");
-        dialog.setHeaderText("Étape 1 : Choisissez les éléments de date à utiliser :");
+        dialog.setTitle(I18n.get("filters.dialog.params.title"));
+        dialog.setHeaderText(I18n.get("filters.dialog.params.header"));
 
         List<FilterMode> defaultList = defaultParams != null ? Arrays.asList(defaultParams) : new ArrayList<>();
 
-        CheckBox dayCb = new CheckBox("Jour");
-        CheckBox monthCb = new CheckBox("Mois");
-        CheckBox yearCb = new CheckBox("Année");
+        CheckBox dayCb = new CheckBox(I18n.get("date.day"));
+        CheckBox monthCb = new CheckBox(I18n.get("date.month"));
+        CheckBox yearCb = new CheckBox(I18n.get("date.year"));
 
         // On coche les cases en fonction des paramètres actuels du filtre
         dayCb.setSelected(defaultList.contains(FilterMode.DAY));
@@ -264,7 +264,7 @@ public class FiltersController {
 
         Optional<FilterMode[]> result = dialog.showAndWait();
         if (result.isPresent() && result.get().length == 0) {
-            showAlert("Erreur", "Veuillez sélectionner au moins un paramètre.", Alert.AlertType.ERROR);
+            showAlert(I18n.get("alert.error"), I18n.get("filters.error.selectParam"), Alert.AlertType.ERROR);
             return null;
         }
         return result.orElse(null);
@@ -274,18 +274,20 @@ public class FiltersController {
      * Shows a dialog to select the filter range (Single Date or Range).
      */
     private FilterRange askFilterRange() {
-        ChoiceDialog<String> dialog = new ChoiceDialog<>("Date simple", "Date simple", "Intervalle");
+        String singleDate = I18n.get("filters.range.singleDate");
+        String dateRange = I18n.get("filters.range.range");
+        ChoiceDialog<String> dialog = new ChoiceDialog<>(singleDate, singleDate, dateRange);
         dialog.getDialogPane().getStylesheets().add(getClass().getResource("style.css").toExternalForm());
-        dialog.setTitle("Type de Filtre");
-        dialog.setHeaderText("Étape 2 : Choisissez un type de Filtre :");
-        dialog.setContentText("Range type:");
+        dialog.setTitle(I18n.get("filters.range.title"));
+        dialog.setHeaderText(I18n.get("filters.range.header"));
+        dialog.setContentText(I18n.get("filters.range.content"));
 
         Optional<String> resultOpt = dialog.showAndWait();
         if (resultOpt.isEmpty()) {
             return null;
         }
         String resultat = resultOpt.get();
-        if ("Date simple".equals(resultat)) {
+        if (singleDate.equals(resultat)) {
             return FilterRange.SINGLE_DATE;
         } else {
             return FilterRange.RANGE;
@@ -304,7 +306,7 @@ public class FiltersController {
         Dialog<LocalDate> dialog = new Dialog<>();
         dialog.getDialogPane().getStylesheets().add(getClass().getResource("style.css").toExternalForm());
         dialog.setTitle(title);
-        dialog.setHeaderText("Étape 3 : Entrez les valeurs de la date :");
+        dialog.setHeaderText(I18n.get("filters.dialog.date.header"));
 
         GridPane grid = new GridPane();
         grid.setHgap(10);
@@ -320,15 +322,15 @@ public class FiltersController {
 
         int row = 0;
         if (paramList.contains(FilterMode.DAY)) {
-            grid.add(new Label("Jour :"), 0, row);
+            grid.add(new Label(I18n.get("date.day.label")), 0, row);
             grid.add(daySpinner, 1, row++);
         }
         if (paramList.contains(FilterMode.MONTH)) {
-            grid.add(new Label("Mois :"), 0, row);
+            grid.add(new Label(I18n.get("date.month.label")), 0, row);
             grid.add(monthSpinner, 1, row++);
         }
         if (paramList.contains(FilterMode.YEAR)) {
-            grid.add(new Label("Année :"), 0, row);
+            grid.add(new Label(I18n.get("date.year.label")), 0, row);
             grid.add(yearSpinner, 1, row++);
         }
 
@@ -344,7 +346,7 @@ public class FiltersController {
                 try {
                     return LocalDate.of(year, month, day);
                 } catch (Exception e) {
-                    showAlert("Erreur", "Date invalide.", Alert.AlertType.ERROR);
+                    showAlert(I18n.get("alert.error"), I18n.get("filters.error.invalidDate"), Alert.AlertType.ERROR);
                     return null;
                 }
             }
@@ -359,16 +361,16 @@ public class FiltersController {
      */
     private String askFilterName() {
         // Pour la création
-        return askFilterName("Nouveau Filtre");
+        return askFilterName(I18n.get("filters.defaultName"));
     }
 
     private String askFilterName(String defaultName) {
         // Le TextInputDialog sera pré-rempli avec defaultName
         TextInputDialog dialog = new TextInputDialog(defaultName);
         dialog.getDialogPane().getStylesheets().add(getClass().getResource("style.css").toExternalForm());
-        dialog.setTitle("Nom du Filtre");
-        dialog.setHeaderText("Étape 4 : Entrez un nom pour ce Filtre :");
-        dialog.setContentText("Nom :");
+        dialog.setTitle(I18n.get("filters.dialog.name.title"));
+        dialog.setHeaderText(I18n.get("filters.dialog.name.header"));
+        dialog.setContentText(I18n.get("filters.dialog.name.content"));
 
         return dialog.showAndWait().orElse(null);
     }
@@ -380,13 +382,13 @@ public class FiltersController {
     void removeSelectedFilter() {
         ToggleButton selectedBtn = (ToggleButton) selectionGroup.getSelectedToggle();
         if (selectedBtn == null) {
-            showAlert("Info", "Sélectionnez un Filtre en cliquant sur son nom avant de le supprimer.", Alert.AlertType.INFORMATION);
+            showAlert(I18n.get("alert.info"), I18n.get("filters.selectBeforeDelete"), Alert.AlertType.INFORMATION);
             return;
         }
 
-        Alert confirmation = new Alert(Alert.AlertType.CONFIRMATION, "Voulez-vous vraiment supprimer ce Filtre ?", ButtonType.YES, ButtonType.NO);
+        Alert confirmation = new Alert(Alert.AlertType.CONFIRMATION, I18n.get("filters.confirmDelete"), ButtonType.YES, ButtonType.NO);
         confirmation.getDialogPane().getStylesheets().add(getClass().getResource("style.css").toExternalForm());
-        confirmation.setTitle("Suppression du Filtre");
+        confirmation.setTitle(I18n.get("filters.deleteTitle"));
 
         confirmation.showAndWait();
 
@@ -403,7 +405,7 @@ public class FiltersController {
     void editSelectedFilter() {
         ToggleButton selectedBtn = (ToggleButton) selectionGroup.getSelectedToggle();
         if (selectedBtn == null) {
-            showAlert("Info", "Sélectionnez un Filtre en cliquant sur son nom avant de le modifier.", Alert.AlertType.INFORMATION);
+            showAlert(I18n.get("alert.info"), I18n.get("filters.selectBeforeEdit"), Alert.AlertType.INFORMATION);
             return;
         }
 
@@ -415,14 +417,14 @@ public class FiltersController {
         if (newParams == null) return;
 
         // 2. Modifier la date principale avec la date actuelle
-        LocalDate newFirstDate = askDateValues("Modifier la date principale", newParams, filterToEdit.getDate());
+        LocalDate newFirstDate = askDateValues(I18n.get("filters.dialog.date.editMain"), newParams, filterToEdit.getDate());
         if (newFirstDate == null) return;
 
         // 3. Modifier la deuxième date (UNIQUEMENT si c'est un RANGE)
         Optional<LocalDate> newSecondDate = filterToEdit.getSecondDate();
         if (filterToEdit.getFilterRange() == FilterRange.RANGE) {
             LocalDate defaultDate2 = filterToEdit.getSecondDate().orElse(LocalDate.now());
-            LocalDate date2 = askDateValues("Modifier la date de fin", newParams, defaultDate2);
+            LocalDate date2 = askDateValues(I18n.get("filters.dialog.date.editEnd"), newParams, defaultDate2);
             if (date2 == null) return;
             newSecondDate = Optional.of(date2);
         }

@@ -34,7 +34,7 @@ public class PhotoFilterApplication extends Application {
             controller.setHostServices(getHostServices());
             
             Scene scene = new Scene(root, 600, 400);
-            stage.setTitle("PhotoFilter");
+            stage.setTitle(I18n.get("app.title"));
             stage.setScene(scene);
             stage.setResizable(true);
 
@@ -48,7 +48,7 @@ public class PhotoFilterApplication extends Application {
                     Alert confirmAlert = new Alert(Alert.AlertType.CONFIRMATION);
                     confirmAlert.getDialogPane().getStylesheets().add(PhotoFilterApplication.class.getResource("style.css").toExternalForm());
                     confirmAlert.setTitle(I18n.get("pendingOperation"));
-                    confirmAlert.setHeaderText(I18n.get("traitement en cours"));
+                    confirmAlert.setHeaderText(I18n.get("pendingOperation.header"));
                     confirmAlert.setContentText(I18n.get("quitConfirmation"));
 
                     Optional<javafx.scene.control.ButtonType> result = confirmAlert.showAndWait();
@@ -78,7 +78,7 @@ public class PhotoFilterApplication extends Application {
             Platform.setImplicitExit(true);
         } catch (IOException e) {
             e.printStackTrace();
-            showError(I18n.get("alert.error"));
+            showError(I18n.get("alert.error.loadUI"));
             Platform.exit();
         }
     }

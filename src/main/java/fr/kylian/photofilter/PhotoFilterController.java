@@ -155,7 +155,7 @@ public class PhotoFilterController implements Initializable {
 
             folderSelect.setDisable(true);
             start.setDisable(true);
-            selectedFolder.setText(I18n.get("extraction") + input.getName() + I18n.get("enCours"));
+            selectedFolder.setText(I18n.get("extraction.inProgress", input.getName()));
             progressBar.setProgress(0.0);
 
             javafx.concurrent.Task<Void> decompressTask = new javafx.concurrent.Task<Void>() {
@@ -188,7 +188,7 @@ public class PhotoFilterController implements Initializable {
                 alert.getDialogPane().getStylesheets().add(getClass().getResource("style.css").toExternalForm());
                 alert.setTitle(I18n.get("extraction.done"));
                 alert.setHeaderText(null);
-                alert.setContentText(I18n.get("extraction.archive") + input.getName() + I18n.get("extraction.successful"));
+                alert.setContentText(I18n.get("extraction.success", input.getName()));
                 alert.showAndWait();
 
                 resetProgressBarDelayed();
@@ -205,7 +205,7 @@ public class PhotoFilterController implements Initializable {
                 alert.getDialogPane().getStylesheets().add(getClass().getResource("style.css").toExternalForm());
                 alert.setTitle(I18n.get("extraction.error"));
                 alert.setHeaderText(null);
-                alert.setContentText(I18n.get("extraction.impossible") + ex.getMessage());
+                alert.setContentText(I18n.get("extraction.impossible", ex.getMessage()));
                 alert.showAndWait();
                 selectedFolder.setText(I18n.get("extraction.error"));
                 this.folder = null;
@@ -295,7 +295,7 @@ public class PhotoFilterController implements Initializable {
             controller.setFilters(filters);
 
             Stage stage = new Stage();
-            stage.setTitle("Set Filters");
+            stage.setTitle(I18n.get("filters.windowTitle"));
             stage.initModality(Modality.APPLICATION_MODAL);
             stage.initOwner(folderSelect.getScene().getWindow());
             stage.setScene(new Scene(root));
@@ -383,7 +383,7 @@ public class PhotoFilterController implements Initializable {
             alert.getDialogPane().getStylesheets().add(getClass().getResource("style.css").toExternalForm());
             alert.setTitle(I18n.get("alert.done"));
             alert.setHeaderText(null);
-            alert.setContentText(I18n.get("alter.filteringDone"));
+            alert.setContentText(I18n.get("alert.filteringDone"));
             alert.showAndWait();
             resetProgressBarDelayed();
         });
@@ -398,7 +398,7 @@ public class PhotoFilterController implements Initializable {
             alert.getDialogPane().getStylesheets().add(getClass().getResource("style.css").toExternalForm());
             alert.setTitle(I18n.get("alert.error"));
             alert.setHeaderText(null);
-            alert.setContentText(I18n.get("alert.filteringError") + exception.getMessage());
+            alert.setContentText(I18n.get("alert.filteringError", exception.getMessage()));
             alert.showAndWait();
         });
 
@@ -500,7 +500,7 @@ public class PhotoFilterController implements Initializable {
             alert.getDialogPane().getStylesheets().add(getClass().getResource("style.css").toExternalForm());
             alert.setTitle(I18n.get("alert.error"));
             alert.setHeaderText(null);
-            alert.setContentText(I18n.get("alert.compressionError") + exception.getMessage());
+            alert.setContentText(I18n.get("alert.compressionError", exception.getMessage()));
             alert.showAndWait();
         });
 

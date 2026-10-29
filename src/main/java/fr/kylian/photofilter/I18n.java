@@ -1,9 +1,8 @@
 package fr.kylian.photofilter;
 
-import com.sun.jna.platform.unix.Resource;
-
 import java.text.MessageFormat;
 import java.util.Locale;
+import java.util.MissingResourceException;
 import java.util.ResourceBundle;
 import java.util.prefs.Preferences;
 
@@ -33,14 +32,25 @@ public class I18n {
     public static Locale getLocale() {
         return currentLocale;
     }
+
     public static ResourceBundle getBundle() {
         return bundle;
     }
+
     public static String get(String key) {
-        return bundle.getString(key);
+        try {
+            return bundle.getString(key);
+        } catch (MissingResourceException e) {
+            return '!' + key + '!';
+        }
     }
+
     public static String get(String key, Object... args) {
-        return MessageFormat.format(bundle.getString(key), args);
+        try {
+            return MessageFormat.format(bundle.getString(key), args);
+        } catch (MissingResourceException e) {
+            return '!' + key + '!';
+        }
     }
 
 }

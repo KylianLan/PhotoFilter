@@ -1,6 +1,7 @@
 package fr.kylian.photofilter.filter;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import fr.kylian.photofilter.I18n;
 import fr.kylian.photofilter.filter.FilterMode;
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.SimpleBooleanProperty;
@@ -107,7 +108,7 @@ public class Filter {
 
         // 1. Si c'est une plage de dates (RANGE)
         if (filterRange == FilterRange.RANGE && secondDate.isPresent()) {
-            return "du " + date.format(fullFormatter) + " au " + secondDate.get().format(fullFormatter);
+            return I18n.get("filter.display.range", date.format(fullFormatter), secondDate.get().format(fullFormatter));
         }
 
         // 2. Si c'est une date unique, on adapte le format selon les paramètres cochés
@@ -127,11 +128,11 @@ public class Filter {
         } else if (hasMonth && hasYear) {
             return date.format(java.time.format.DateTimeFormatter.ofPattern("MM/yyyy")); // ex: 12/2026
         } else if (hasDay) {
-            return "Jour " + date.getDayOfMonth();
+            return I18n.get("filter.display.day", date.getDayOfMonth());
         } else if (hasMonth) {
-            return "Mois " + date.getMonthValue();
+            return I18n.get("filter.display.month", date.getMonthValue());
         } else if (hasYear) {
-            return "Année " + date.getYear();
+            return I18n.get("filter.display.year", date.getYear());
         }
 
         return date.toString();
