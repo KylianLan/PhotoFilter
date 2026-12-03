@@ -23,16 +23,15 @@
    <top>
       <MenuBar BorderPane.alignment="CENTER">
         <menus>
-          <Menu mnemonicParsing="false" text="_Fichier">
+          <Menu mnemonicParsing="false" text="%menu.file">
             <items>
-              <MenuItem mnemonicParsing="false" onAction="#selectFolderOnly" text="Charger un dossier..." />
-              <MenuItem mnemonicParsing="false" onAction="#selectArchiveOnly" text="Charger une archive..." />
+              <MenuItem mnemonicParsing="false" onAction="#selectFolderOnly" text="%menu.file.loadFolder" />
+              <MenuItem mnemonicParsing="false" onAction="#selectArchiveOnly" text="%menu.file.loadArchive" />
             </items>
           </Menu>
-          <Menu mnemonicParsing="false" text="_Aide">
+          <Menu mnemonicParsing="false" text="%menu.help">
             <items>
-              <MenuItem fx:id="help" mnemonicParsing="false" text="Aide" />
-                  <MenuItem fx:id="about" mnemonicParsing="false" text="À propos" />
+              <MenuItem fx:id="help" mnemonicParsing="false" text="%menu.help.doc" />
             </items>
           </Menu>
         </menus>
@@ -53,25 +52,25 @@
             <RowConstraints minHeight="150.0" prefHeight="260.0" valignment="CENTER" vgrow="ALWAYS" />
           </rowConstraints>
           <children>
-             <MenuButton fx:id="folderSelect" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" text="Choisir une source" GridPane.halignment="CENTER" GridPane.hgrow="ALWAYS" GridPane.valignment="CENTER">
+             <MenuButton fx:id="folderSelect" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" text="%btn.chooseSource" GridPane.halignment="CENTER" GridPane.hgrow="ALWAYS" GridPane.valignment="CENTER">
                <items>
-                 <MenuItem mnemonicParsing="false" onAction="#selectFolderOnly" text="Dossier local..." />
-                 <MenuItem mnemonicParsing="false" onAction="#selectArchiveOnly" text="Archive compressée (.zip, .7z, .rar)..." />
+                 <MenuItem mnemonicParsing="false" onAction="#selectFolderOnly" text="%btn.chooseSource.folder" />
+                 <MenuItem mnemonicParsing="false" onAction="#selectArchiveOnly" text="%btn.chooseSource.archive" />
                </items>
              </MenuButton>
              <VBox alignment="CENTER" spacing="20.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
                 <children>
-                  <SplitMenuButton fx:id="start" mnemonicParsing="false" onAction="#startFiltering" styleClass="button-primary" text="Lancer le tri">
+                  <SplitMenuButton fx:id="start" mnemonicParsing="false" onAction="#startFiltering" styleClass="button-primary" text="%btn.startFiltering">
                     <items>
-                      <MenuItem mnemonicParsing="false" onAction="#startFiltering" text="Lancer le tri" />
-                      <MenuItem mnemonicParsing="false" onAction="#startCompressing" text="Compresser mes photos" />
+                      <MenuItem mnemonicParsing="false" onAction="#startFiltering" text="%btn.startFiltering" />
+                      <MenuItem mnemonicParsing="false" onAction="#startCompressing" text="%btn.startCompressing" />
                     </items>
                   </SplitMenuButton>
                    <ProgressBar fx:id="progressBar" prefWidth="150.0" progress="0.0" />
                 </children>
              </VBox>
-             <TextArea fx:id="selectedFolder" editable="false" focusTraversable="false" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" onDragDropped="#handleDragDropped" onDragOver="#handleDragOver" prefHeight="216.0" prefWidth="220.0" text="Aucun dossier sélectionné" wrapText="true" GridPane.rowIndex="1" />
-             <Button mnemonicParsing="false" onAction="#openFiltersHandler" prefHeight="24.0" text="Gérer les filtres" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.hgrow="ALWAYS" GridPane.valignment="CENTER" />
+             <TextArea fx:id="selectedFolder" editable="false" focusTraversable="false" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" onDragDropped="#handleDragDropped" onDragOver="#handleDragOver" prefHeight="216.0" prefWidth="220.0" text="%label.noSelectedFolder" wrapText="true" GridPane.rowIndex="1" />
+             <Button mnemonicParsing="false" onAction="#openFiltersHandler" prefHeight="24.0" text="%btn.manageFilters" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.hgrow="ALWAYS" GridPane.valignment="CENTER" />
              <TextArea fx:id="enabledFilters" editable="false" focusTraversable="false" layoutX="10.0" layoutY="197.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="216.0" prefWidth="220.0" wrapText="true" GridPane.columnIndex="2" GridPane.rowIndex="1" />
           </children>
       </GridPane>
