@@ -16,16 +16,21 @@ public class I18n {
     private static ResourceBundle bundle;
 
     static {
-        String savedLang = PREFS.get(PREF_KEY_LANG, Locale.getDefault().getLanguage());
-        setLocale(savedLang.equalsIgnoreCase("en") ? Locale.ENGLISH : Locale.FRENCH);
+        String savedLang = PREFS.get(PREF_KEY_LANG, null);
+        String lang = (savedLang != null) ? savedLang : Locale.getDefault().getLanguage();
+        applyLocale(lang.equalsIgnoreCase("fr") ? Locale.FRENCH : Locale.ENGLISH);
     }
 
     private I18n() {}
 
-    public static void setLocale(Locale locale) {
+    private static void applyLocale(Locale locale) {
         currentLocale = locale;
         Locale.setDefault(locale);
         bundle = ResourceBundle.getBundle(BUNDLE_BASE_NAME, locale);
+    }
+
+    public static void setLocale(Locale locale) {
+        applyLocale(locale);
         PREFS.put(PREF_KEY_LANG, locale.getLanguage());
     }
 
